@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Management</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- LOGIN / REGISTER -->
+<div id="authScreen">
+  <div class="box">
+    <h1>User Management</h1>
+
+    <div class="tabs">
+      <button id="tabLogin" class="tab-btn active">Login</button>
+      <button id="tabRegister" class="tab-btn">Register</button>
+    </div>
+
+    <form id="loginForm">
+      <label>Email
+        <input type="email" id="loginEmail" required>
+      </label>
+      <label>Password
+        <input type="password" id="loginPassword" required>
+      </label>
+      <p class="error" id="loginError"></p>
+      <button type="submit">Login</button>
+    </form>
+
+    <form id="registerForm" class="hidden">
+      <label>Name
+        <input type="text" id="regName" required>
+      </label>
+      <label>Email
+        <input type="email" id="regEmail" required>
+      </label>
+      <label>Password
+        <input type="password" id="regPassword" required minlength="6">
+      </label>
+      <p class="error" id="registerError"></p>
+      <button type="submit">Register</button>
+    </form>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="appShell" class="hidden">
+  <div class="topbar">
+    <strong>User Management</strong>
+    <div class="topbar-right">
+      <span id="userInfo"></span>
+      <button id="logoutBtn">Logout</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="row-between">
+      <h2>Users</h2>
+      <button id="openCreateModal">+ Add User</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Created</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="usersTableBody"></tbody>
+    </table>
+    <p id="usersEmptyState" class="hidden">No users found.</p>
+  </div>
+</div>
+
+<!-- CREATE / EDIT MODAL -->
+<div id="userModalOverlay" class="modal-overlay hidden">
+  <div class="modal">
+    <h2 id="modalTitle">Add User</h2>
+    <form id="userForm">
+      <input type="hidden" id="formUserId">
+      <label>Name
+        <input type="text" id="formName" required>
+      </label>
+      <label>Email
+        <input type="email" id="formEmail" required>
+      </label>
+      <label>Password
+        <input type="password" id="formPassword" minlength="6">
+        <small id="passwordHint">Required for new users</small>
+      </label>
+      <p class="error" id="formError"></p>
+      <div class="modal-actions">
+        <button type="button" id="cancelModalBtn">Cancel</button>
+        <button type="submit">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
